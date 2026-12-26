@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Reveal Order · The Last Pour</title>
+<style>/* STYLE */</style>
+</head><body>
+<header>
+  <div class="mast"><b><i aria-hidden="true"></i> REVEAL ORDER</b><span id="sub"></span>
+  <button id="lang" lang="zh-Hans">中文</button></div>
+</header>
+<main>
+  <section id="scene">
+    <div>
+      <p class="mono kicker" id="act"></p>
+      <h1 id="headline"></h1>
+      <p id="brief"></p>
+    </div>
+    <svg viewBox="0 0 310 176" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <rect width="2" height="5" fill="#3c647f"/>
+        </pattern>
+      </defs>
+      <ellipse cx="159" cy="148" rx="130" ry="11" fill="#dfcba1"/>
+      <path d="M25 147H293M50 157H266" stroke="#163143" stroke-width="2"/>
+      <path d="M61 139C79 151 244 151 258 139Z" fill="#fff9ec" stroke="#163143" stroke-width="4"/>
+      <g transform="rotate(-9 235 103)" stroke="#163143" stroke-width="5" stroke-linejoin="round">
+        <path d="M206 87Q264 88 264 52C264 29 236 24 212 39" fill="none" stroke-width="14"/>
+        <path d="M206 87Q264 88 264 52C264 29 236 24 212 39" fill="none" stroke="#6b9bb7" stroke-width="6"/>
+        <path d="M64 104C83 78 83 35 132 24H172C208 29 219 69 224 104Q144 115 64 104Z" fill="#295879"/>
+        <path d="M102 100Q104 51 137 29H165Q184 52 180 103Z" fill="url(#stripes)" stroke="none"/>
+        <path d="M119 28V20Q149 16 184 20V28Z" fill="#6793ad"/>
+        <path d="M90 87Q96 56 117 42" fill="none" stroke="#a5cad7" stroke-linecap="round"/>
+        <path d="M63 98Q133 108 224 98L228 106Q141 117 60 106Z" fill="#e4eff2"/>
+      </g>
+      <g stroke="#ab650c" fill="none" stroke-width="5">
+        <ellipse cx="181" cy="132" rx="20" ry="5.5" fill="#f3c553"/>
+        <path d="M188 127L194 117L204 119L209 126L197 131Z" fill="#fff9ec" stroke-width="2.8"/>
+      </g>
+      <path d="M64 32l-17 -8M74 22l-5 -16M56 47l-21 -2M254 106l11 -11M262 116l16 -2" fill="none" stroke="#ad3f26" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <nav id="edits" aria-label="Edition"></nav>
+  <article>
+    <div class="summary">
+      <div><div id="current" class="mono"></div><h2 id="outcome"></h2></div>
+      <div id="badges"></div>
+    </div>
+    <p id="why" aria-live="polite"></p>
+    <div id="toggle"><span id="toggleText"></span><div id="light"></div></div>
+    <div class="row">
+      <div class="track"><div class="trackHd" id="aLabel"></div><div class="rail" id="aRail"></div></div>
+      <div class="track"><div class="trackHd" id="bLabel"></div><div class="rail" id="bRail"></div></div>
+    </div>
+    <p id="hint"></p>
+    <div class="grid">
+      <div><h3 id="bothTitle"></h3><p id="takeNote"></p></div>
+      <div id="tallies"></div>
+    </div>
+  </article>
+  <details id="more"><summary id="moreTitle"></summary><div class="inset">
+    <p id="learn"></p><dl id="records"></dl><p id="lineage" class="small"></p></div></details>
+  <details id="custom"><summary id="customTitle"></summary><div class="inset">
+    <p id="fields"></p>
+    <label for="editor" id="jsonLabel"></label>
+    <textarea id="editor" spellcheck="false" autocomplete="off" rows="10"></textarea>
+    <div id="runbox"><button id="load"></button><button id="run"></button></div>
+    <pre id="review" aria-live="polite"></pre>
+  </div></details>
+  <footer><span>REVEAL ORDER &nbsp; / &nbsp; 01</span><span id="privacy"></span></footer>
+</main>
+<script type="module">
+/* APP */
+</script>
+</body></html>

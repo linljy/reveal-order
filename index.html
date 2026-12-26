@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Reveal Order · The Last Pour</title>
+<style>:root{--navy:#152f3e;--paper:#f5f0e6;--sheet:#fffdf8;--dim:#536575;--warm:#ac3f29;--rule:#d5d2c7;--mint:#12604f;--honey:#8a570a;--mono:"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:var(--paper);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{background:var(--navy);color:var(--sheet)}
+main,.mast{width:min(94%,1040px);margin:auto}
+.mast,.mast b,.summary,#badges,#light,#toggle,.trackHd,footer,#runbox{display:flex;align-items:center;gap:10px}
+.mast{padding:13px 0;gap:18px}
+.mast b{letter-spacing:.14em;font:bold 14px var(--mono)}
+.mast i{display:inline-block;width:24px;height:15px;background:repeating-linear-gradient(-60deg,#f6c85e 0 6px,transparent 6px 9px);border-bottom:4px solid #f6c85e}
+.mast span{font-size:13px;color:#dae2e6;border-left:1px solid #587182;padding-left:17px}
+button{font:inherit;cursor:pointer;border:1px solid var(--rule);color:inherit;background:transparent;padding:8px 13px;border-radius:5px;line-height:1.4}
+button:hover{background:#dce8e7;color:var(--navy)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #2175ae;outline-offset:4px}
+#lang{margin-left:auto;border-color:#9eacaf;font-size:13px;padding:5px 11px}
+h1,h2,h3,p,dl{margin:0}
+#scene{display:grid;grid-template-columns:minmax(0,1fr) 225px;align-items:center;padding:28px 6px 24px;gap:18px}
+.mono{font:bold 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+h1,h2{font-family:var(--serif);letter-spacing:-.025em;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(35px,3.5vw,49px);margin:9px 0 10px}
+#brief,#why,.inset p{max-width:82ch}
+#brief{color:var(--dim);font-size:16px}
+#edits{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#edits button{display:block;text-align:left;min-height:70px;background:#fdfaf4;font-size:14px;line-height:1.2;padding:10px 11px;font-weight:600}
+#edits span{display:block;font:12px var(--mono);margin-bottom:6px;color:var(--dim)}
+#edits button:hover{background:#e7f1ef}
+#edits [aria-pressed=true],#edits [aria-pressed=true]:hover{color:white;background:var(--navy);border-color:var(--navy)}
+#edits [aria-pressed=true] span{color:#f8d17c}
+article,details{margin-top:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:7px}
+article{padding:25px 28px}
+.summary,#toggle,.trackHd,footer{justify-content:space-between}
+.summary,#badges,#toggle{flex-wrap:wrap}
+h2{font-size:clamp(25px,2.2vw,32px);margin:6px 0 0}
+#badges{gap:6px}
+#badges span,.state{display:inline-block;font-size:13px;border-radius:4px;padding:5px 8px;font-weight:600;background:#e4ecf1;color:#214a68}
+#badges .gap,.missing{color:#932c1b;background:#f6dfd6}
+#badges .grounded,.yes{color:var(--mint);background:#dfede4}
+#badges .open,.variable{color:var(--honey);background:#f6ebcc}
+#why{margin:12px 0 20px}
+#toggle{border-block:1px solid var(--rule);padding:11px 0;gap:7px;font-size:14px}
+#toggleText{font-weight:600}
+#light{gap:4px}
+#light button{font:600 14px system-ui;padding:6px 11px;min-width:80px}
+#light [aria-pressed=true]:first-child{color:#714409;background:#fff1cb;border-color:#aa7718}
+#light [aria-pressed=true]:last-child{color:#0e5548;background:#e1f1e1;border-color:#177465}
+.row{padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.trackHd{font-size:15px;font-weight:650}
+.state{font-size:12px}
+.rail{margin:10px 0 0 6px;border-left:2px solid var(--rule);padding:0 0 0 14px}
+.beat{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:7px;align-items:start;font-size:14px;padding:5px 7px}
+.beat i{font:13px/1.6 var(--mono);color:var(--dim)}
+.beat:before{content:"";position:absolute;left:-20px;top:11px;width:9px;height:9px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 3px var(--sheet)}
+.beat.muted{color:#68727a}
+.beat.muted:before{background:#cccac0}
+.beat.flag{color:#972e1c}
+.beat.flag:before{background:#b33922}
+.beat.say{background:#ebf0f3;border-radius:4px;font-weight:600}
+.beat.say:before{background:var(--navy);border-radius:0}
+#hint{background:#f6f2e9;padding:11px 14px;margin:18px 0 20px;font-size:14px;line-height:1.55;border-left:3px solid #d89c35}
+.grid{display:grid;grid-template-columns:minmax(220px,37%) 1fr;align-items:center;gap:12px}
+h3{font-size:16px}
+#takeNote,.small{font-size:13px;color:var(--dim)}
+#tallies{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;line-height:1.2}
+#tallies div{padding:7px 3px;border-left:1px solid var(--rule)}
+#tallies b{font:600 25px/1.1 var(--serif);display:block;margin-bottom:3px}
+#tallies .hit{color:var(--mint);background:#edf4ec}
+summary{font-weight:650;cursor:pointer;padding:16px 25px}
+.inset{padding:0 25px 22px;font-size:15px}
+dl{display:grid;grid-template-columns:154px minmax(0,1fr);row-gap:8px;margin:13px 0}
+dt{font-weight:bold;font-size:14px}
+dd{margin:0;font:14px/1.6 var(--mono);overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin:12px 0 5px}
+textarea,pre{display:block;width:100%;border:1px solid var(--rule);font:14px/1.4 var(--mono);padding:12px;color:var(--navy);white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{resize:vertical}
+pre{max-height:300px;overflow:auto}
+pre:empty{display:none}
+#runbox{margin:10px 0;flex-wrap:wrap}
+#run{background:var(--navy);color:var(--sheet)}
+footer{color:var(--dim);font-size:12px;padding:20px 2px 24px}
+[lang="zh-Hans"] h1,[lang="zh-Hans"] h2{letter-spacing:.02em;line-height:1.4}
+[lang="zh-Hans"] #brief,[lang="zh-Hans"] #why{line-height:1.75}
+@media(max-width:800px){
+#edits{grid-template-columns:repeat(3,1fr)}#edits button{min-height:58px}
+#scene{grid-template-columns:1fr 145px;padding-block:22px}.grid{grid-template-columns:1fr}
+.row{grid-template-columns:1fr}.rail{margin-top:7px}#tallies div:first-child{border:0}
+}
+@media(max-width:560px){
+.mast span{display:none}.mast{gap:8px}.mast b{font-size:13px}
+#scene{display:block;position:relative;padding:21px 2px 15px}
+#scene svg{position:absolute;right:1px;top:9px;width:75px}
+.kicker{padding-right:80px;font-size:11px;min-height:31px}
+h1{font-size:33px;line-height:1.11}
+#brief,#why{font-size:15px}#edits{gap:4px}#edits button{font-size:13px;padding:8px}
+article{padding:18px 13px}.state{padding:4px 6px}.trackHd{font-size:14px}
+#toggle{display:block}#light{margin-top:7px}#light button{flex:1}#hint{padding:10px}
+summary{padding:14px 13px}.inset{padding:0 13px 18px}dl{display:block}dd{margin:2px 0 12px}
+footer{align-items:start;flex-direction:column}#tallies{font-size:11px}
+}</style>
+</head><body>
+<header>
+  <div class="mast"><b><i aria-hidden="true"></i> REVEAL ORDER</b><span id="sub"></span>
+  <button id="lang" lang="zh-Hans">中文</button></div>
+</header>
+<main>
+  <section id="scene">
+    <div>
+      <p class="mono kicker" id="act"></p>
+      <h1 id="headline"></h1>
+      <p id="brief"></p>
+    </div>
+    <svg viewBox="0 0 310 176" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <rect width="2" height="5" fill="#3c647f"/>
+        </pattern>
+      </defs>
+      <ellipse cx="159" cy="148" rx="130" ry="11" fill="#dfcba1"/>
+      <path d="M25 147H293M50 157H266" stroke="#163143" stroke-width="2"/>
+      <path d="M61 139C79 151 244 151 258 139Z" fill="#fff9ec" stroke="#163143" stroke-width="4"/>
+      <g transform="rotate(-9 235 103)" stroke="#163143" stroke-width="5" stroke-linejoin="round">
+        <path d="M206 87Q264 88 264 52C264 29 236 24 212 39" fill="none" stroke-width="14"/>
+        <path d="M206 87Q264 88 264 52C264 29 236 24 212 39" fill="none" stroke="#6b9bb7" stroke-width="6"/>
+        <path d="M64 104C83 78 83 35 132 24H172C208 29 219 69 224 104Q144 115 64 104Z" fill="#295879"/>
+        <path d="M102 100Q104 51 137 29H165Q184 52 180 103Z" fill="url(#stripes)" stroke="none"/>
+        <path d="M119 28V20Q149 16 184 20V28Z" fill="#6793ad"/>
+        <path d="M90 87Q96 56 117 42" fill="none" stroke="#a5cad7" stroke-linecap="round"/>
+        <path d="M63 98Q133 108 224 98L228 106Q141 117 60 106Z" fill="#e4eff2"/>
+      </g>
+      <g stroke="#ab650c" fill="none" stroke-width="5">
+        <ellipse cx="181" cy="132" rx="20" ry="5.5" fill="#f3c553"/>
+        <path d="M188 127L194 117L204 119L209 126L197 131Z" fill="#fff9ec" stroke-width="2.8"/>
+      </g>
+      <path d="M64 32l-17 -8M74 22l-5 -16M56 47l-21 -2M254 106l11 -11M262 116l16 -2" fill="none" stroke="#ad3f26" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <nav id="edits" aria-label="Edition"></nav>
+  <article>
+    <div class="summary">
+      <div><div id="current" class="mono"></div><h2 id="outcome"></h2></div>
+      <div id="badges"></div>
+    </div>
+    <p id="why" aria-live="polite"></p>
+    <div id="toggle"><span id="toggleText"></span><div id="light"></div></div>
+    <div class="row">
+      <div class="track"><div class="trackHd" id="aLabel"></div><div class="rail" id="aRail"></div></div>
+      <div class="track"><div class="trackHd" id="bLabel"></div><div class="rail" id="bRail"></div></div>
+    </div>
+    <p id="hint"></p>
+    <div class="grid">
+      <div><h3 id="bothTitle"></h3><p id="takeNote"></p></div>
+      <div id="tallies"></div>
+    </div>
+  </article>
+  <details id="more"><summary id="moreTitle"></summary><div class="inset">
+    <p id="learn"></p><dl id="records"></dl><p id="lineage" class="small"></p></div></details>
+  <details id="custom"><summary id="customTitle"></summary><div class="inset">
+    <p id="fields"></p>
+    <label for="editor" id="jsonLabel"></label>
+    <textarea id="editor" spellcheck="false" autocomplete="off" rows="10"></textarea>
+    <div id="runbox"><button id="load"></button><button id="run"></button></div>
+    <pre id="review" aria-live="polite"></pre>
+  </div></details>
+  <footer><span>REVEAL ORDER &nbsp; / &nbsp; 01</span><span id="privacy"></span></footer>
+</main>
+<script type="module">
+const base = {"title":"The Last Pour","switches":["green"],"line":{"at":40,"cut":20,"speaker":"Cal","fact":"ring","words":"Stop. Her ring is under the blue cup."},"cues":[{"id":"lift","at":10,"fact":"ring","to":"Ari","cut":30},{"id":"whisper","at":20,"fact":"ring","from":"Ari","to":"Bea","when":"green"},{"id":"relay","at":30,"fact":"ring","from":"Bea","to":"Cal","when":"!green"},{"id":"backstage","at":50,"fact":"ring","from":"Ari","to":"Cal"}]};
+
+const receipts = {"trap":{"query":"incompatible relays","objectId":"sha256-7f2fbd4fe9368417d9615334d80ff98495d2f72ce267f5bf976870f1c151e07a","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_d334bdb662e3477ca8f7126c","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d3458ec2869de09d9dbdacd5cc0d5bb03ffa0f4c04fa748a89cae1bef8d94a0a","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"gap","audience":"held","counts":{"both":0,"speakerOnly":0,"audienceOnly":0,"neither":2},"pivots":[],"witnesses":[{"values":{"green":false},"speakerPath":null,"reveal":null},{"values":{"green":true},"speakerPath":null,"reveal":null}]}},"trailer":{"query":"flashback timing","objectId":"sha256-673e48f10b4ab1e7ec95c9e6fc2448e75f887440156bafc2890941ef8ffbd2a3","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_325d344e8e0f40428ca85cb6","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-71ae8e5e0369d2ec464ad13054b119c9a19127612ff63e5239c6aa5fd9e08a71","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"gap","audience":"early","counts":{"both":0,"speakerOnly":0,"audienceOnly":2,"neither":0},"pivots":[],"witnesses":[{"values":{"green":false},"speakerPath":null,"reveal":{"id":"lift","cut":10,"path":["lift"]}},{"values":{"green":true},"speakerPath":null,"reveal":{"id":"lift","cut":10,"path":["lift"]}}]}},"headset":{"query":"uncertain blocking","objectId":"sha256-838de06283170efe9011e8ab6c5b24dbd37e52035eab89fc250bfaa3ce775dc3","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_44e761daa41c4fd3863de50e","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-102f07078d7d3d6ccc2924192b6c5141d8b4e196dbca528ab1cfeb271998fa1b","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"open","audience":"held","counts":{"both":0,"speakerOnly":1,"audienceOnly":0,"neither":1},"pivots":[{"name":"green","changes":"speaker","off":0,"on":1}],"witnesses":[{"values":{"green":false},"speakerPath":null,"reveal":null},{"values":{"green":true},"speakerPath":["lift","whisper","relay"],"reveal":null}]}},"backup":{"query":"alternate routes","objectId":"sha256-793866d99e14fccae3f397ff7fb520a5dc32135fdb7bc53a3994bf6b54ef4c14","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_b4221ea0f96b4f0d9a6da4d8","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-91831b1406293e84b1617e19399df3a7b6a260e25c77a74c36483f9ed0d4fe85","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"grounded","audience":"held","counts":{"both":0,"speakerOnly":2,"audienceOnly":0,"neither":0},"pivots":[],"witnesses":[{"values":{"green":false},"speakerPath":["lift","slate"],"reveal":null},{"values":{"green":true},"speakerPath":["lift","whisper","relay"],"reveal":null}]}},"open":{"query":"prior closeup","objectId":"sha256-4ef6f92a1de867c7806b67cdd234a9d71e45f3f56de6e4b58601af522047d163","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_5604fccd615e4848a16364ab","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-76e5a0ca51e90c6da8bf7072549c10cc9e24e90bf7d9d98e211c290804f31fc8","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"grounded","audience":"early","counts":{"both":2,"speakerOnly":0,"audienceOnly":0,"neither":0},"pivots":[],"witnesses":[{"values":{"green":false},"speakerPath":["lift","slate"],"reveal":{"id":"lift","cut":10,"path":["lift"]}},{"values":{"green":true},"speakerPath":["lift","whisper","relay"],"reveal":{"id":"lift","cut":10,"path":["lift"]}}]}},"split":{"query":"joint possibilities","objectId":"sha256-eab8d0915944b416c08d1b3d9b7831b9fb540fa3d9fd890cc546ed2ec528b15e","verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_cda62961cbeb4546bdde970c","byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-490a4a6dba47898a58449c65c14d98ef995532b5433e0c8c4fe553af545676e0","pack":{"byteSha256":"80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412","stateRoot":"sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"}},"application":{"speaker":"open","audience":"variable","counts":{"both":0,"speakerOnly":1,"audienceOnly":1,"neither":0},"pivots":[{"name":"green","changes":"speaker","off":0,"on":1},{"name":"green","changes":"audience","off":0,"on":1}],"witnesses":[{"values":{"green":false},"speakerPath":null,"reveal":{"id":"insert","cut":10,"path":["insert"]}},{"values":{"green":true},"speakerPath":["lift","whisper","relay"],"reveal":null}]}}};
+
+// All six editions are derived from one rehearsal. None changes the line.
+const cuts = ["trap", "trailer", "headset", "backup", "open", "split"];
+
+function edit(base, id) {
+  if (!cuts.includes(id)) throw new Error("Unknown edition");
+  const draft = structuredClone(base);
+  const {cues} = draft;
+  const lift = cues.find(c => c.id === "lift");
+  if (["trailer", "open"].includes(id)) lift.cut = 10;
+  if (!["trap", "trailer"].includes(id)) cues.find(c => c.id === "relay").when = "green";
+  if (["backup", "open"].includes(id)) {
+    cues.push({id: "slate", at: 35, fact: "ring", from: "Ari", to: "Cal", when: "!green"});
+  }
+  if (id === "split") {
+    delete lift.cut;
+    cues.push({id: "insert", at: 35, fact: "ring", cut: 10, when: "!green"});
+  }
+  return draft;
+}
+
+// One assertion, one speaker, two clocks. This model reads annotated beats,
+// not dialogue. A cue can teach a character and/or show the audience a fact.
+const atom = /^[\p{L}\p{N}][\p{L}\p{N}_-]{0,47}$/u;
+
+function expect(ok, message) {
+  if (!ok) throw new TypeError(message);
+}
+
+function fields(value, required, optional, name) {
+  expect(value && typeof value === "object" && !Array.isArray(value), name + " must be an object");
+  for (const key of required) expect(Object.hasOwn(value, key), name + " needs " + key);
+  for (const key of Object.keys(value)) {
+    expect(required.includes(key) || optional.includes(key), name + " has an unknown field: " + key);
+  }
+}
+
+function label(value, name) {
+  expect(typeof value === "string" && atom.test(value), name + " must be a short identifier");
+}
+
+function unique(seen, value, name) {
+  expect(!seen.has(value), "Duplicate " + name + ": " + value);
+  seen.add(value);
+}
+
+function place(timeline, n, name) {
+  expect(Number.isSafeInteger(n) && n > 0, name + " must be a positive integer");
+  unique(timeline, n, name);
+}
+
+function prose(text, name) {
+  expect(typeof text === "string" && text.trim() && text.length <= 240, "Check " + name);
+}
+
+function validate(sheet) {
+  fields(sheet, ["title", "switches", "line", "cues"], [], "sheet");
+  prose(sheet.title, "title");
+  expect(Array.isArray(sheet.switches) && sheet.switches.length <= 8, "Use up to 8 switches");
+  expect(Array.isArray(sheet.cues) && sheet.cues.length <= 64, "Use up to 64 cues");
+  const switches = new Set(), ids = new Set(), times = new Set(), cuts = new Set();
+  for (const sw of sheet.switches) {
+    label(sw, "switch");
+    unique(switches, sw, "switch");
+  }
+  const l = sheet.line;
+  fields(l, ["at", "cut", "fact", "speaker", "words"], [], "line");
+  label(l.fact, "line fact");
+  label(l.speaker, "speaker");
+  prose(l.words, "line");
+  place(times, l.at, "story beat");
+  place(cuts, l.cut, "edit rank");
+  for (const c of sheet.cues) {
+    fields(c, ["id", "at", "fact"], ["from", "to", "cut", "when"], "cue");
+    label(c.id, "cue id");
+    unique(ids, c.id, "cue id");
+    label(c.fact, "cue fact");
+    place(times, c.at, "story beat");
+    const has = k => Object.hasOwn(c, k);
+    expect(has("to") || has("cut"), c.id + " needs a recipient or an audience reveal");
+    if (has("to")) label(c.to, "recipient");
+    if (has("cut")) place(cuts, c.cut, "edit rank");
+    if (has("from")) {
+      label(c.from, "source");
+      expect(has("to") && c.from !== c.to, c.id + " needs two distinct people for a relay");
+    }
+    if (has("when")) {
+      expect(typeof c.when === "string" && switches.has(c.when.replace(/^!/, "")),
+        c.id + " has an undeclared switch");
+    }
+  }
+  return sheet;
+}
+
+function enabled(c, values) {
+  if (c.when === undefined) return true;
+  return c.when.startsWith("!") ? !values[c.when.slice(1)] : values[c.when];
+}
+
+function play(cues, line, values) {
+  // Keep the first evidence path for each person. Frozen facts, no forgetting.
+  const seen = new Map();
+  let speakerPath = null, reveal = null;
+  const trace = [];
+  for (const c of cues) {
+    const record = {id: c.id};
+    trace.push(record);
+    if (c.fact !== line.fact) { record.reason = "other-fact"; continue; }
+    if (!enabled(c, values)) { record.reason = "inactive"; continue; }
+    if (c.from && !seen.has(c.from)) { record.reason = "unfounded"; continue; }
+    const path = [...(c.from ? seen.get(c.from) : []), c.id];
+    if (c.to && !seen.has(c.to)) {
+      seen.set(c.to, path);
+      if (c.to === line.speaker && c.at < line.at) speakerPath = path;
+    }
+    // A later event may appear as a flash-forward. Never use story time here.
+    if (c.cut < line.cut && (!reveal || c.cut < reveal.cut)) {
+      reveal = {id: c.id, cut: c.cut, path};
+    }
+    record.reason = c.at < line.at ? "before" : "late";
+  }
+  return {values, speakerPath, reveal, trace};
+}
+
+const labelCount = (n, total, labels) => labels[n === 0 ? 0 : n === total ? 2 : 1];
+
+function check(sheet) {
+  validate(sheet);
+  const {switches, line} = sheet;
+  const cues = [...sheet.cues].sort((a, b) => a.at - b.at);
+  const worlds = [];
+  const counts = {both: 0, speakerOnly: 0, audienceOnly: 0, neither: 0};
+  for (let i = 0; i < 2 ** switches.length; i++) {
+    const values = Object.fromEntries(switches.map((sw, bit) => [sw, Boolean(i & (1 << bit))]));
+    const world = play(cues, line, values);
+    worlds.push(world);
+    const s = !!world.speakerPath, a = !!world.reveal;
+    counts[s ? (a ? "both" : "speakerOnly") : (a ? "audienceOnly" : "neither")]++;
+  }
+  // Cite a pair differing in just this switch, rather than every unresolved note.
+  const pivots = [];
+  for (const [bit, name] of switches.entries()) {
+    for (const field of ["speakerPath", "reveal"]) {
+      const pair = worlds.findIndex((w, i) => !(i & (1 << bit)) &&
+        !!w[field] !== !!worlds[i | (1 << bit)][field]);
+      if (pair >= 0) pivots.push({
+        name, changes: field === "speakerPath" ? "speaker" : "audience",
+        off: pair, on: pair | (1 << bit)
+      });
+    }
+  }
+  return {
+    speaker: labelCount(counts.both + counts.speakerOnly, worlds.length, ["gap", "open", "grounded"]),
+    audience: labelCount(counts.both + counts.audienceOnly, worlds.length, ["held", "variable", "early"]),
+    counts, pivots, worlds
+  };
+}
+
+// Inlined with the same evaluator as the CLI. All viewer input stays in this tab.
+let zh = location.hash === "#zh", active = "trap", green = false;
+const el = id => document.getElementById(id);
+const t = (english, chinese) => zh ? chinese : english;
+const put = (id, copy) => { el(id).textContent = copy; };
+const pad = n => String(n).padStart(2, "0");
+function tag(name, text, cls) {
+  const n = document.createElement(name);
+  n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function choose(holder, list, current, select) {
+  const buttons = list.map(([id, text, number]) => {
+    const button = tag("button", text);
+    if (number) button.prepend(tag("span", number));
+    button.setAttribute("aria-pressed", String(id === current));
+    button.onclick = () => {
+      select(id);
+      el(holder).children[buttons.indexOf(button)].focus({preventScroll: true});
+    };
+    return button;
+  });
+  el(holder).replaceChildren(...buttons);
+}
+
+function copyFor(id) {
+  return {
+    trap: [
+      t("Broken relay", "传话断了"), t("Two messages. No way through.", "两次传话，没一次传通。"),
+      t("Ari tells Bea on green. Bea tells Cal on amber. One lamp stays the same color for the whole take. Toggle it below. Can Cal ever hear the tip?",
+        "绿灯时阿梨告诉贝贝，黄灯时贝贝转告小柯。同一次拍摄中灯色固定。试试下面两种灯，小柯哪一次能听到？")],
+    trailer: [
+      t("Earlier insert", "提前特写"), t("We know. Cal still doesn't.", "观众看懂了，小柯还蒙在鼓里。"),
+      t("Move the close-up in front of the line. We see the ring, but the two messages still require different lamps. An insert cannot tell Cal.",
+        "特写提前，观众先看见了戒指。前后两次传话仍然需要不同灯色，补给观众的镜头传不到小柯耳朵里。")],
+    headset: [
+      t("Green only", "只改绿灯"), t("Ask which light was on.", "只需问场记一件事。"),
+      t("Record both messages on green. The warning is grounded in one setting only. The supervisor can check the lamp color, or the writer can cover amber as well.",
+        "把两次传话都改在绿灯下。小柯这句台词只有在绿灯时成立。可以请场记确认灯色，或者给黄灯再补一场。")],
+    backup: [
+      t("Hidden slate", "暗递提示"), t("Cal knows. We get a surprise.", "小柯知道，观众还猜不着。"),
+      t("Keep green for the headset. On amber, Ari holds up a private slate for Cal. Keep both routes out of view. Reveal the ring after the warning.",
+        "绿灯用耳机传话，黄灯让阿梨给小柯亮一张提示板。观众听不见耳机，也看不见板上的字。等小柯喊停，再揭晓戒指的位置。")],
+    open: [
+      t("Suspense", "提前亮底"), t("Now we worry about the pour.", "现在，观众开始盯着壶嘴。"),
+      t("Both routes to Cal still work in their own settings. Show the ring first and viewers can worry that the waiter will knock it away. Same line, different tension.",
+        "保留两种灯色下的传话安排，把戒指提前亮给观众。观众现在担心服务员一抬杯子，就会把戒指扫进地板缝。")],
+    split: [
+      t("Split takes", "错拼两条"), t("Two maybes, never together.", "两条都可能，偏偏凑不到一起。"),
+      t("Only amber gets the insert. Only green gets the headset. Somewhere in the footage Cal knows, and somewhere viewers know. Counting across both takes shows they never coincide.",
+        "黄灯版有特写，绿灯版有耳机。说小柯可能知道、观众也可能知道都对。要找到两边同时知道的那一条，却一条也没有。")]
+  }[id];
+}
+
+const who = p => zh ? ({Ari:"阿梨", Bea:"贝贝", Cal:"小柯"})[p] : p;
+function beat(container, rank, text, cls) {
+  const row = tag("div", "", "beat " + cls);
+  row.append(tag("i", pad(rank)), tag("span", text));
+  el(container).append(row);
+}
+function clocks(sheet, world) {
+  const {line, cues} = sheet;
+  const says = who("Cal") + t(" · “Stop!”", "喊停");
+  const reason = Object.fromEntries(world.trace.map(r => [r.id, r.reason]));
+  const s = !!world.speakerPath, a = !!world.reveal;
+  put("aLabel", t("Story beats · Cal", "故事时间 · 小柯"));
+  put("bLabel", t("Screen order · Us", "剪辑顺序 · 观众"));
+  el("aLabel").append(tag("span", s ? t("Knows", "有来源") : t("Missing link", "缺来源"), "state " + (s?"yes":"missing")));
+  el("bLabel").append(tag("span", a ? t("Seen", "已看到") : t("Hidden", "未揭晓"), "state"));
+  el("aRail").replaceChildren();
+  el("bRail").replaceChildren();
+  for (const c of [...cues, line].sort((i, j) => i.at - j.at)) {
+    if (c === line) { beat("aRail", c.at, says, "say"); continue; }
+    const action = c.from ? who(c.from) + " → " + who(c.to) + (c.id === "slate" ? t(" by slate", " · 提示板") : "")
+      : c.to ? t("Ari spots the ring", "阿梨看到戒指") : t("Audience insert", "观众特写");
+    const status = reason[c.id];
+    const tail = {
+      before: "", late: t(" · too late", " · 晚了"), inactive: t(" · off", " · 没发生"),
+      unfounded: t(" · Bea has no source", " · 贝贝还不知道")
+    }[status];
+    beat("aRail", c.at, action + tail,
+      status === "unfounded" ? "flag" : status === "before" ? "" : "muted");
+  }
+  for (const c of [...cues.filter(c => c.cut && reason[c.id] === "before"), line].sort((i,j) => i.cut - j.cut)) {
+    beat("bRail", c.cut, c === line ? says : t("Close-up under the blue cup", "蓝杯底下的戒指特写"),
+      c === line ? "say" : c.cut > line.cut ? "muted" : "");
+  }
+  const paths = {
+    "lift,slate": t("Ari shows Cal the slate.", "阿梨直接把提示板亮给小柯。"),
+    "lift,whisper,relay": t("Ari tells Bea, who relays it to Cal.", "阿梨先告诉贝贝，贝贝再转告小柯。")
+  };
+  const result = s ? paths[world.speakerPath.join(",")] :
+    reason.relay === "unfounded" ? t("Bea cannot pass on a fact she never got.", "贝贝没有收到消息，没法转告小柯。") :
+    reason.whisper === "before" ? t("The tip stops at Bea.", "消息停在贝贝这里。") :
+    t("Nobody tells Cal until backstage.", "直到散场，小柯才收到消息。");
+  put("hint", t("This take  /  ", "这一条　") + result + " " +
+    (a ? t("We see the ring before the line.", "观众在台词前看见了戒指。") :
+      t("We do not see the ring before the line.", "观众在台词前没看到戒指。")));
+}
+
+function render() {
+  document.documentElement.lang = zh ? "zh-Hans" : "en";
+  put("lang", t("中文", "EN"));
+  el("lang").lang = zh ? "en" : "zh-Hans";
+  put("sub", t("Script continuity desk", "短剧场记台"));
+  put("act", t("The Last Pour  /  One line, six cuts", "倒茶之前　/　一句台词，六种剪法"));
+  put("headline", t("“Stop. Her ring is under the blue cup.”", "“别倒！她的戒指在蓝杯底下。”"));
+  put("brief", t("Cal stops a waiter. How could he know? Choose a cut and check what Cal and the audience know just before the line.",
+    "小柯拦下了服务员。他怎么会知道？换一种剪法，分别看看开口之前，角色和观众各知道多少。"));
+  choose("edits", cuts.map((id, i) => [id, copyFor(id)[0], pad(i+1)]), active, id => {active = id; render();});
+  put("current", t("Cut ", "剪法 ") + pad(cuts.indexOf(active)+1) + "   /   " + t("06", "共 06"));
+  const [,headline, text] = copyFor(active);
+  put("outcome", headline);
+  put("why", text);
+  const sheet = edit(base, active), result = check(sheet);
+  const terms = {
+    gap:t("Gap","缺来源"), open:t("Check the take","待确认"), grounded:t("Grounded","均有来源"),
+    held:t("Held","未提前揭晓"), variable:t("Varies","随版本而变"), early:t("Early","均提前揭晓")
+  };
+  el("badges").replaceChildren(
+    tag("span", who("Cal")+" · "+terms[result.speaker], result.speaker),
+    tag("span", t("Us","观众")+" · "+terms[result.audience], result.audience)
+  );
+  put("toggleText", t("Select one take. The lamp never changes during it.", "选择一条拍摄记录，灯色全程不变。"));
+  choose("light", [[false,t("Amber","黄灯")],[true,t("Green","绿灯")]], green, on => {green=on; render();});
+  clocks(sheet, result.worlds[Number(green)]);
+  put("bothTitle",t("Across both takes", "合看两条拍摄记录"));
+  put("takeNote",t("Counts before Cal speaks. Neither odds nor scores.", "只算开口前的情况。数字是条数，不代表概率。"));
+  const labels = [t("Both","都知道"),t("Cal only","仅小柯"),t("Us only","仅观众"),t("Neither","都不知道")];
+  el("tallies").replaceChildren(...Object.values(result.counts).map((n,i) => {
+    const cell = tag("div", labels[i], n ? "hit" : "");
+    cell.prepend(tag("b", String(n)));
+    return cell;
+  }));
+  const proof = receipts[active];
+  put("moreTitle", t("Which card did the agent read?", "程序查到的是哪一版？"));
+  put("learn",t("This is a snapshot from the local Knolo run. The kit replays the receipt, checks which scene came back and evaluates the cues. See npm test for a fresh replay.",
+    "这里展示本地 Knolo 运行记录。工具会重放查询、核对场次版本，再按事件顺序计算。运行 npm test 可独立重验。"));
+  const list = el("records");
+  list.replaceChildren();
+  for (const [k, v] of [
+    [t("Edition","版本"), active], [t("Search","查询"), proof.query],
+    [t("Receipt","回执"),proof.verify.receiptId], [t("Source","来源"),"cards/" + active + "/SKILL.md"],
+    ["Object", proof.objectId], ["Image SHA-256", proof.verify.byteSha256],
+    ["State root", proof.verify.stateRoot], ["Bundle", proof.cite.bundleSha256]
+  ]) list.append(tag("dt",k),tag("dd",v));
+  put("lineage", t("The receipt checks retrieval. Speaker paths are the evaluator's interpretation of authored cues. No media or real events are authenticated.",
+    "回执只核对检索。传话路径由程序根据标注推算，不证明现实中发生过什么。"));
+  put("customTitle",t("Try a cue sheet of your own", "试验自己的场记表"));
+  put("fields",t("Each at is a unique story beat. A cut marks a visible clue in the final edit. Use to for a witness, from for an informed source and when for a switch or its negation (!green). Omit cut for a hidden message. The checker does not read prose.",
+    "at 是唯一故事时序，cut 是镜头揭示线索的顺序。不填 cut 表示观众看不见。to 为知情者，from 指传话来源。when 可填开关名，也可在前面加 ! 取反。仅检查结构化标注，不会自动读懂自然语言。"));
+  put("jsonLabel",t("Scratchpad · JSON", "试验区 · JSON"));
+  put("load",t("Use selected cut","载入当前剪法"));
+  put("run",t("Check my sheet","检查标注"));
+  put("privacy",t("Offline · No uploads · Synthetic scene","离线使用 · 不上传 · 虚构示例"));
+  el("load").onclick = () => { el("editor").value = JSON.stringify(sheet, null, 2); put("review", ""); };
+}
+el("lang").onclick = () => { zh = !zh; render(); };
+el("run").onclick = () => {
+  try {
+    const sheet = JSON.parse(el("editor").value);
+    put("review", JSON.stringify(check(sheet), null, 2));
+  } catch (e) {
+    put("review", t("Check this sheet · ", "检查输入 · ") + (e instanceof SyntaxError ? "Invalid JSON" : e.message));
+  }
+};
+render();
+el("load").click();
+</script>
+</body></html>

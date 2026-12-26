@@ -1,0 +1,45 @@
+{
+  "title": "The Last Pour",
+  "switches": [
+    "green"
+  ],
+  "line": {
+    "at": 40,
+    "cut": 20,
+    "speaker": "Cal",
+    "fact": "ring",
+    "words": "Stop. Her ring is under the blue cup."
+  },
+  "cues": [
+    {
+      "id": "lift",
+      "at": 10,
+      "fact": "ring",
+      "to": "Ari",
+      "cut": 30
+    },
+    {
+      "id": "whisper",
+      "at": 20,
+      "fact": "ring",
+      "from": "Ari",
+      "to": "Bea",
+      "when": "green"
+    },
+    {
+      "id": "relay",
+      "at": 30,
+      "fact": "ring",
+      "from": "Bea",
+      "to": "Cal",
+      "when": "!green"
+    },
+    {
+      "id": "backstage",
+      "at": 50,
+      "fact": "ring",
+      "from": "Ari",
+      "to": "Cal"
+    }
+  ]
+}

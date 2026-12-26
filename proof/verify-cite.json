@@ -1,0 +1,380 @@
+{
+  "trap": {
+    "query": "incompatible relays",
+    "objectId": "sha256-7f2fbd4fe9368417d9615334d80ff98495d2f72ce267f5bf976870f1c151e07a",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_d334bdb662e3477ca8f7126c",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-d3458ec2869de09d9dbdacd5cc0d5bb03ffa0f4c04fa748a89cae1bef8d94a0a",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "gap",
+      "audience": "held",
+      "counts": {
+        "both": 0,
+        "speakerOnly": 0,
+        "audienceOnly": 0,
+        "neither": 2
+      },
+      "pivots": [],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": null,
+          "reveal": null
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": null,
+          "reveal": null
+        }
+      ]
+    }
+  },
+  "trailer": {
+    "query": "flashback timing",
+    "objectId": "sha256-673e48f10b4ab1e7ec95c9e6fc2448e75f887440156bafc2890941ef8ffbd2a3",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_325d344e8e0f40428ca85cb6",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-71ae8e5e0369d2ec464ad13054b119c9a19127612ff63e5239c6aa5fd9e08a71",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "gap",
+      "audience": "early",
+      "counts": {
+        "both": 0,
+        "speakerOnly": 0,
+        "audienceOnly": 2,
+        "neither": 0
+      },
+      "pivots": [],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": null,
+          "reveal": {
+            "id": "lift",
+            "cut": 10,
+            "path": [
+              "lift"
+            ]
+          }
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": null,
+          "reveal": {
+            "id": "lift",
+            "cut": 10,
+            "path": [
+              "lift"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "headset": {
+    "query": "uncertain blocking",
+    "objectId": "sha256-838de06283170efe9011e8ab6c5b24dbd37e52035eab89fc250bfaa3ce775dc3",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_44e761daa41c4fd3863de50e",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-102f07078d7d3d6ccc2924192b6c5141d8b4e196dbca528ab1cfeb271998fa1b",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "open",
+      "audience": "held",
+      "counts": {
+        "both": 0,
+        "speakerOnly": 1,
+        "audienceOnly": 0,
+        "neither": 1
+      },
+      "pivots": [
+        {
+          "name": "green",
+          "changes": "speaker",
+          "off": 0,
+          "on": 1
+        }
+      ],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": null,
+          "reveal": null
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": [
+            "lift",
+            "whisper",
+            "relay"
+          ],
+          "reveal": null
+        }
+      ]
+    }
+  },
+  "backup": {
+    "query": "alternate routes",
+    "objectId": "sha256-793866d99e14fccae3f397ff7fb520a5dc32135fdb7bc53a3994bf6b54ef4c14",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_b4221ea0f96b4f0d9a6da4d8",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-91831b1406293e84b1617e19399df3a7b6a260e25c77a74c36483f9ed0d4fe85",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "grounded",
+      "audience": "held",
+      "counts": {
+        "both": 0,
+        "speakerOnly": 2,
+        "audienceOnly": 0,
+        "neither": 0
+      },
+      "pivots": [],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": [
+            "lift",
+            "slate"
+          ],
+          "reveal": null
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": [
+            "lift",
+            "whisper",
+            "relay"
+          ],
+          "reveal": null
+        }
+      ]
+    }
+  },
+  "open": {
+    "query": "prior closeup",
+    "objectId": "sha256-4ef6f92a1de867c7806b67cdd234a9d71e45f3f56de6e4b58601af522047d163",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_5604fccd615e4848a16364ab",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-76e5a0ca51e90c6da8bf7072549c10cc9e24e90bf7d9d98e211c290804f31fc8",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "grounded",
+      "audience": "early",
+      "counts": {
+        "both": 2,
+        "speakerOnly": 0,
+        "audienceOnly": 0,
+        "neither": 0
+      },
+      "pivots": [],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": [
+            "lift",
+            "slate"
+          ],
+          "reveal": {
+            "id": "lift",
+            "cut": 10,
+            "path": [
+              "lift"
+            ]
+          }
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": [
+            "lift",
+            "whisper",
+            "relay"
+          ],
+          "reveal": {
+            "id": "lift",
+            "cut": 10,
+            "path": [
+              "lift"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "split": {
+    "query": "joint possibilities",
+    "objectId": "sha256-eab8d0915944b416c08d1b3d9b7831b9fb540fa3d9fd890cc546ed2ec528b15e",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_cda62961cbeb4546bdde970c",
+      "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+      "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc",
+      "principal": "box:reader",
+      "redactedCaller": false,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-490a4a6dba47898a58449c65c14d98ef995532b5433e0c8c4fe553af545676e0",
+      "pack": {
+        "byteSha256": "80d504816e212ce00bb91d038289873fbb332932c96e879a9e5b6853e65b1412",
+        "stateRoot": "sha256-409ecc83841520373a092b1bd3422499af8ee2f9b238d43a9dc182b833e593dc"
+      }
+    },
+    "application": {
+      "speaker": "open",
+      "audience": "variable",
+      "counts": {
+        "both": 0,
+        "speakerOnly": 1,
+        "audienceOnly": 1,
+        "neither": 0
+      },
+      "pivots": [
+        {
+          "name": "green",
+          "changes": "speaker",
+          "off": 0,
+          "on": 1
+        },
+        {
+          "name": "green",
+          "changes": "audience",
+          "off": 0,
+          "on": 1
+        }
+      ],
+      "witnesses": [
+        {
+          "values": {
+            "green": false
+          },
+          "speakerPath": null,
+          "reveal": {
+            "id": "insert",
+            "cut": 10,
+            "path": [
+              "insert"
+            ]
+          }
+        },
+        {
+          "values": {
+            "green": true
+          },
+          "speakerPath": [
+            "lift",
+            "whisper",
+            "relay"
+          ],
+          "reveal": null
+        }
+      ]
+    }
+  }
+}
